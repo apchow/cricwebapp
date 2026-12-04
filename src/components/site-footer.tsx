@@ -4,7 +4,7 @@ import { InstagramIcon, YoutubeIcon } from "@/components/brand-icons";
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-slate-800/60 py-8 text-center space-y-4">
+    <footer className="mt-0 border-t border-white/[0.08] bg-[#0a0e15] py-8 text-center space-y-4">
       <p className="flex items-center justify-center gap-2 text-sm font-semibold text-slate-200">
         <Heart className="h-4 w-4 text-rose-400" />
         Tribute to THALA

@@ -65,7 +65,7 @@ export default async function RootLayout({
     >
       <body className="font-sans antialiased min-h-screen">
         <SiteNav email={session?.email ?? null} />
-        <main className="pt-14 pb-20 md:pb-0">
+        <main className="pt-12 pb-20 md:pb-0">
           {children}
           <SiteFooter />
         </main>
