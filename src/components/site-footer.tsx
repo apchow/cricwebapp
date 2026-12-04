@@ -5,7 +5,7 @@ import { InstagramIcon, YoutubeIcon } from "@/components/brand-icons";
 export default function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-slate-800/60 py-8 text-center space-y-4">
-      <p className="flex items-center justify-center gap-2 text-sm font-black uppercase tracking-widest text-amber-300">
+      <p className="flex items-center justify-center gap-2 text-sm font-semibold text-slate-200">
         <Heart className="h-4 w-4 text-rose-400" />
         Tribute to THALA
         <span
@@ -20,7 +20,7 @@ export default function SiteFooter() {
           href="https://www.youtube.com/@alwaysthala"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-red-500/50 hover:text-red-300 transition"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-200 hover:border-red-500/50 hover:text-red-300 transition"
         >
           <YoutubeIcon className="h-4 w-4" />
           @alwaysthala
@@ -29,14 +29,11 @@ export default function SiteFooter() {
           href="https://www.instagram.com/apoorv.chowdhary_/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-rose-500/50 hover:text-rose-300 transition"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-200 hover:border-rose-500/50 hover:text-rose-300 transition"
         >
           <InstagramIcon className="h-4 w-4" />
           @apoorv.chowdhary_
         </a>
-      </div>
-      <div className="inline-block px-4 py-1.5 rounded-full border border-slate-800/50 text-slate-600 text-xs font-medium uppercase tracking-widest">
-        Pundit Arena
       </div>
       <p className="text-[11px] text-slate-600 max-w-xl mx-auto leading-relaxed px-4">
         A fan-made cricket playground. Not affiliated with, endorsed by, or
@@ -52,9 +49,9 @@ export default function SiteFooter() {
         </Link>
         <Link
           href="/support"
-          className="text-amber-400/80 hover:text-amber-300 transition-colors font-semibold"
+          className="hover:text-slate-300 transition-colors"
         >
-          Support ♥
+          Support
         </Link>
       </nav>
     </footer>

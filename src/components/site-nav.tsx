@@ -55,9 +55,11 @@ export default function SiteNav({ email }: { email: string | null }) {
       <nav className="fixed top-0 inset-x-0 z-50 glass">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 group shrink-0">
-            <span className="text-xl">🏏</span>
-            <span className="font-black text-lg tracking-tight bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent group-hover:to-green-400 transition-all">
-              PUNDIT ARENA
+            <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-500 text-slate-950">
+              <Trophy className="h-4 w-4" strokeWidth={2.5} />
+            </span>
+            <span className="font-semibold text-[15px] tracking-tight text-white">
+              Pundit Arena
             </span>
           </Link>
 
@@ -68,13 +70,16 @@ export default function SiteNav({ email }: { email: string | null }) {
                 href={tool.href}
                 aria-current={isActive(tool.href) ? "page" : undefined}
                 title={tool.navLabel}
-                className={`px-2 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
+                className={`px-2.5 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
                   isActive(tool.href)
                     ? "text-white bg-white/10"
                     : "text-slate-400 hover:text-white hover:bg-white/5"
                 }`}
               >
-                <span className="text-base">{tool.emoji}</span>
+                {(() => {
+                  const Icon = ICONS[tool.id] ?? Trophy;
+                  return <Icon className="h-4 w-4" />;
+                })()}
                 <span className="hidden xl:inline">{tool.navLabel}</span>
               </Link>
             ))}
@@ -85,9 +90,9 @@ export default function SiteNav({ email }: { email: string | null }) {
               onClick={() => setDonateOpen(true)}
               aria-label="Support via UPI"
               title="Support Pundit Arena — UPI QR & ID"
-              className="inline-flex h-9 items-center gap-1.5 px-2.5 sm:px-3 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 transition"
+              className="inline-flex h-9 items-center gap-1.5 px-2.5 sm:px-3 rounded-lg border border-slate-700 bg-slate-800/60 text-slate-200 hover:bg-slate-800 hover:border-slate-600 transition"
             >
-              <Heart className="h-4 w-4" />
+              <Heart className="h-4 w-4 text-rose-400" />
               <span className="text-xs font-bold">Support</span>
             </button>
             <AccountMenu email={email} />

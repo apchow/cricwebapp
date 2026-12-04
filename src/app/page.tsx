@@ -1,9 +1,33 @@
 import Link from "next/link";
+import {
+  ArrowUpRight,
+  ClipboardList,
+  Gavel,
+  History,
+  ListOrdered,
+  MessageCircle,
+  Trophy,
+  Users,
+  Zap,
+  BarChart3,
+  type LucideIcon,
+} from "lucide-react";
 import { Suspense } from "react";
 import LiveBoard from "@/components/live-board";
 import { LiveBoardSkeleton } from "@/components/live-board-skeleton";
 import { TOOLS } from "@/data/tools";
 import { fetchLiveFeed } from "@/lib/live";
+
+const TOOL_ICONS: Record<string, LucideIcon> = {
+  auction: Gavel,
+  "xi-builder": Users,
+  scorer: ClipboardList,
+  history: History,
+  series: ListOrdered,
+  "mini-game": Zap,
+  players: BarChart3,
+  banter: MessageCircle,
+};
 
 /**
  * The only part of the home page that waits on the network. Kept in its own
@@ -17,29 +41,18 @@ async function LiveScores() {
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Background orbs */}
-      <div className="fixed inset-0 -z-10 pointer-events-none">
-        <div className="absolute -top-32 -left-32 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[100px]" />
-        <div className="absolute top-1/2 -right-32 w-[400px] h-[400px] bg-emerald-600/8 rounded-full blur-[100px]" />
-        <div className="absolute bottom-0 left-1/3 w-[300px] h-[300px] bg-orange-600/6 rounded-full blur-[100px]" />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-6 py-24">
+    <div className="min-h-screen">
+      <div className="max-w-6xl mx-auto px-6 pt-16 pb-24">
         {/* Hero */}
-        <header className="text-center mb-24">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-700/50 bg-slate-800/30 text-xs font-medium text-slate-400 uppercase tracking-widest mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            Pundit Arena — Season 2027
+        <header className="mb-14 max-w-3xl">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-400 mb-6">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            Season 2027
           </div>
-          <h1 className="text-6xl sm:text-7xl font-black tracking-tighter mb-6">
-            <span className="bg-gradient-to-r from-white via-slate-200 to-slate-500 bg-clip-text text-transparent">
-              PUNDIT ARENA
-            </span>
+          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-white mb-5">
+            Your seat in the Pundit Arena.
           </h1>
-          <p className="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
-            Your seat in the pundit arena.{" "}
-            <br className="hidden sm:block" />
+          <p className="text-slate-400 text-lg leading-relaxed max-w-xl">
             Retain your six. Build the XI. Score the game. Smash the sixes.
           </p>
         </header>
@@ -48,60 +61,40 @@ export default function HomePage() {
           <LiveScores />
         </Suspense>
 
-        {/* Tool Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {TOOLS.map((tool) => (
-            <Link
-              key={tool.id}
-              href={tool.href}
-              className="group relative rounded-2xl p-px transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
-            >
-              {/* Gradient border on hover */}
-              <div
-                className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${tool.cardGradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-              />
-
-              {/* Card */}
-              <div className="relative h-full bg-slate-900/90 rounded-[15px] p-8 border border-slate-800/50 group-hover:border-transparent transition-all">
-                {/* Glow */}
-                <div
-                  className={`absolute -top-20 -right-20 w-40 h-40 ${tool.glow} rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity`}
-                />
-
-                <div className="relative">
-                  <div className="text-4xl mb-2">{tool.emoji}</div>
-                  <div className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">
-                    {tool.subtitle}
-                  </div>
-                  <h2 className="text-2xl font-bold mb-3 group-hover:text-white transition-colors">
-                    {tool.title}
-                  </h2>
-                  <p className="text-slate-400 text-sm leading-relaxed mb-6">
-                    {tool.description}
-                  </p>
-
-                  {/* Feature pills */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {tool.features.map((f) => (
-                      <span
-                        key={f}
-                        className="px-2.5 py-1 rounded-full bg-slate-800/80 text-xs font-medium text-slate-400"
-                      >
-                        {f}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center text-sm font-bold tracking-wider uppercase text-slate-500 group-hover:text-white transition-colors">
-                    Launch
-                    <span className="ml-2 group-hover:translate-x-1.5 transition-transform">
-                      →
-                    </span>
-                  </div>
+        {/* Tools */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {TOOLS.map((tool) => {
+            const Icon = TOOL_ICONS[tool.id] ?? Trophy;
+            return (
+              <Link key={tool.id} href={tool.href} className="tool-card group">
+                <div className="flex items-center justify-between mb-5">
+                  <span className="grid h-10 w-10 place-items-center rounded-lg bg-slate-800/80 text-emerald-400 border border-slate-700/60">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 text-slate-600 group-hover:text-emerald-400 transition-colors" />
                 </div>
-              </div>
-            </Link>
-          ))}
+                <div className="text-xs font-medium text-slate-500 mb-1">
+                  {tool.subtitle}
+                </div>
+                <h2 className="text-lg font-semibold text-white mb-2">
+                  {tool.title}
+                </h2>
+                <p className="text-slate-400 text-sm leading-relaxed mb-5">
+                  {tool.description}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-1.5">
+                  {tool.features.map((f) => (
+                    <span
+                      key={f}
+                      className="px-2 py-0.5 rounded-md bg-slate-800/70 text-[11px] font-medium text-slate-400"
+                    >
+                      {f}
+                    </span>
+                  ))}
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>

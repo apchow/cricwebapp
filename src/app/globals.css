@@ -14,8 +14,38 @@
 
 body {
   background: var(--bg-primary);
-  color: #f1f5f9;
+  color: #e2e8f0;
+  font-feature-settings: "cv11", "ss01", "tnum";
+  -webkit-font-smoothing: antialiased;
 }
+
+h1, h2, h3 { letter-spacing: -0.02em; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+::selection { background: rgba(52, 211, 153, 0.28); }
+
+:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Design-system normalisation: one calm treatment across every screen.
+   Gradient-clipped headings become solid, heavy weights and very wide
+   tracking are toned down, and decorative blurred orbs are dropped. */
+.bg-clip-text {
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: #f8fafc !important;
+}
+.font-black { font-weight: 700; }
+.tracking-widest { letter-spacing: 0.08em; }
+.tracking-\[0\.2em\] { letter-spacing: 0.1em; }
+.tracking-tighter { letter-spacing: -0.03em; }
+.blur-3xl, .blur-2xl, .blur-\[100px\] { display: none; }
+.hover\:scale-\[1\.02\]:hover { transform: none; }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
@@ -36,9 +66,28 @@ body {
 
 /* Glass card */
 .glass {
-  background: rgba(17, 24, 39, 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(51, 65, 85, 0.5);
+  background: rgba(15, 21, 34, 0.88);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+/* Hub tool cards */
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: #0f1522;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+.tool-card:hover {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: #121a2a;
+  transform: translateY(-2px);
 }
 
 /* Score flash animation */
