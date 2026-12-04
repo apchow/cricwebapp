@@ -29,7 +29,7 @@ function MatchRow({
       : "border-slate-700/70 bg-slate-800/60 text-slate-400";
 
   return (
-    <li className="rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-3">
+    <li className="rounded-md border border-white/[0.08] bg-[#181c23] px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="text-sm font-semibold truncate">{match.title}</div>
@@ -95,7 +95,7 @@ export default function LiveBoard({ initial }: { initial?: LiveFeed }) {
   const empty = !feed || (!feed.live.length && !feed.recent.length);
 
   return (
-    <section className="mb-16">
+    <section>
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-sm font-semibold text-slate-300">
           From the ground
@@ -120,7 +120,7 @@ export default function LiveBoard({ initial }: { initial?: LiveFeed }) {
       </div>
 
       {empty ? (
-        <div className="glass rounded-xl px-6 py-8 text-center">
+        <div className="surface-panel px-6 py-8 text-center">
           <div className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-full bg-slate-800 text-slate-300">
             {failed || feed?.error ? (
               <AlertTriangle className="h-5 w-5 text-amber-400" />
@@ -169,7 +169,7 @@ export default function LiveBoard({ initial }: { initial?: LiveFeed }) {
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="glass rounded-xl p-5">
+          <div className="surface-panel p-5">
             <div className="flex items-center gap-2 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
               <h3 className="text-xs font-semibold text-red-300">
@@ -190,7 +190,7 @@ export default function LiveBoard({ initial }: { initial?: LiveFeed }) {
             )}
           </div>
 
-          <div className="glass rounded-xl p-5">
+          <div className="surface-panel p-5">
             <div className="flex items-center gap-2 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
               <h3 className="text-xs font-semibold text-slate-300">

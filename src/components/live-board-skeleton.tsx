@@ -5,7 +5,7 @@
  */
 export function LiveBoardSkeleton() {
   return (
-    <section className="mb-16" aria-hidden="true">
+    <section className="" aria-hidden="true">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-slate-400">
           From the ground
@@ -15,7 +15,7 @@ export function LiveBoardSkeleton() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {[0, 1].map((column) => (
-          <div key={column} className="glass rounded-2xl p-5">
+          <div key={column} className="surface-panel p-5">
             <div className="flex items-center gap-2 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-slate-600 animate-pulse" />
               <span className="h-3 w-28 rounded bg-slate-800 animate-pulse" />

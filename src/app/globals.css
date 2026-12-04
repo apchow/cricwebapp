@@ -3,7 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0a0f1a;
+  --bg-primary: #0f141b;
+  --surface-low: #181c23;
+  --surface: #1c2027;
+  --surface-high: #262a32;
+  --hairline: #3c4a42;
+  --primary: #4edea3;
+  --primary-container: #10b981;
   --bg-card: #111827;
   --accent-green: #22c55e;
   --accent-blue: #3b82f6;
@@ -66,29 +72,49 @@ p { text-wrap: pretty; }
 
 /* Glass card */
 .glass {
-  background: rgba(15, 21, 34, 0.88);
-  backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  background: var(--surface-low);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Hub tool cards */
+/* Hub tool cards (Stitch bento) */
 .tool-card {
   position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
   height: 100%;
-  padding: 1.5rem;
-  border-radius: 14px;
-  background: #0f1522;
-  border: 1px solid rgba(148, 163, 184, 0.12);
-  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.15s, background-color 0.15s;
 }
 .tool-card:hover {
-  border-color: rgba(52, 211, 153, 0.45);
-  background: #121a2a;
-  transform: translateY(-2px);
+  border-color: rgba(78, 222, 163, 0.5);
+  background: #20252d;
 }
+.tool-card-feature { padding: 1.5rem; }
+.surface-panel {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1rem; border-radius: 6px;
+  background: var(--primary-container); color: #002113;
+  font-size: 0.875rem; font-weight: 600; transition: background-color 0.15s;
+}
+.btn-primary:hover { background: var(--primary); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1rem; border-radius: 6px;
+  background: var(--surface); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.875rem; font-weight: 600; transition: background-color 0.15s;
+}
+.btn-ghost:hover { background: var(--surface-high); }
 
 /* Score flash animation */
 @keyframes scoreFlash {

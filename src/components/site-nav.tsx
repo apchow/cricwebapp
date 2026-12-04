@@ -52,10 +52,10 @@ export default function SiteNav({ email }: { email: string | null }) {
 
   return (
     <>
-      <nav className="fixed top-0 inset-x-0 z-50 glass">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <nav className="fixed top-0 inset-x-0 z-50 glass border-x-0 border-t-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 group shrink-0">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-emerald-500 text-slate-950">
+            <span className="grid h-6 w-6 place-items-center rounded-md bg-emerald-500 text-slate-950">
               <Trophy className="h-4 w-4" strokeWidth={2.5} />
             </span>
             <span className="font-semibold text-[15px] tracking-tight text-white">
