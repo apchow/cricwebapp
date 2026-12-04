@@ -33,15 +33,14 @@ export default function ReelBanner() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4">
-      <div className="relative glass rounded-2xl border border-amber-500/20 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_left,rgba(251,191,36,0.08),transparent_60%)]" />
+      <div className="relative glass rounded-xl overflow-hidden">
         <button
           onClick={dismiss}
           aria-label="Close reel banner"
           title="Close"
-          className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900/90 border border-slate-600 text-white hover:bg-red-500/30 hover:border-red-400 transition"
+          className="absolute right-2 top-2 z-10 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
         >
-          <X className="h-7 w-7" strokeWidth={3} />
+          <X className="h-4 w-4" />
         </button>
 
         {playing ? (

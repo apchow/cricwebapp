@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AlertTriangle, Radio } from "lucide-react";
 import type { LiveFeed, LiveMatch } from "@/lib/live";
 
 const REFRESH_MS = 60_000;
@@ -28,7 +29,7 @@ function MatchRow({
       : "border-slate-700/70 bg-slate-800/60 text-slate-400";
 
   return (
-    <li className="rounded-xl border border-slate-800/70 bg-slate-900/50 px-4 py-3">
+    <li className="rounded-lg border border-slate-800 bg-slate-900/60 px-4 py-3">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="text-sm font-semibold truncate">{match.title}</div>
@@ -96,15 +97,15 @@ export default function LiveBoard({ initial }: { initial?: LiveFeed }) {
   return (
     <section className="mb-16">
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-slate-400">
+        <h2 className="text-sm font-semibold text-slate-300">
           From the ground
         </h2>
         {failed ? (
-          <span className="text-[11px] text-amber-400/80 font-medium">
+          <span className="text-[11px] text-amber-400 font-medium">
             Feed unreachable
           </span>
         ) : feed?.enabled && feed.error ? (
-          <span className="text-[11px] text-amber-400/80 font-medium">
+          <span className="text-[11px] text-amber-400 font-medium">
             Live feed paused
           </span>
         ) : feed?.enabled ? (
@@ -119,9 +120,13 @@ export default function LiveBoard({ initial }: { initial?: LiveFeed }) {
       </div>
 
       {empty ? (
-        <div className="glass rounded-2xl px-6 py-8 text-center">
-          <div className="text-3xl mb-3">
-            {failed || feed?.error ? "⚠️" : "📡"}
+        <div className="glass rounded-xl px-6 py-8 text-center">
+          <div className="mx-auto mb-3 grid h-10 w-10 place-items-center rounded-full bg-slate-800 text-slate-300">
+            {failed || feed?.error ? (
+              <AlertTriangle className="h-5 w-5 text-amber-400" />
+            ) : (
+              <Radio className="h-5 w-5" />
+            )}
           </div>
           {failed && !feed ? (
             <>
@@ -164,10 +169,10 @@ export default function LiveBoard({ initial }: { initial?: LiveFeed }) {
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="glass rounded-2xl p-5">
+          <div className="glass rounded-xl p-5">
             <div className="flex items-center gap-2 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
-              <h3 className="text-xs font-bold uppercase tracking-widest text-red-300">
+              <h3 className="text-xs font-semibold text-red-300">
                 Live now
               </h3>
               <span className="ml-auto text-[11px] text-slate-500 font-mono">
@@ -185,10 +190,10 @@ export default function LiveBoard({ initial }: { initial?: LiveFeed }) {
             )}
           </div>
 
-          <div className="glass rounded-2xl p-5">
+          <div className="glass rounded-xl p-5">
             <div className="flex items-center gap-2 mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-              <h3 className="text-xs font-bold uppercase tracking-widest text-slate-300">
+              <h3 className="text-xs font-semibold text-slate-300">
                 International results
               </h3>
               <span className="ml-auto text-[11px] text-slate-500 font-mono">

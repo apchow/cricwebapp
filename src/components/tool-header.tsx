@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 /**
  * Shared page header for the tool screens: eyebrow, gradient title, blurb and
@@ -8,7 +9,7 @@ export default function ToolHeader({
   eyebrow,
   title,
   blurb,
-  gradient,
+  gradient: _gradient,
 }: {
   eyebrow: string;
   title: string;
@@ -18,11 +19,11 @@ export default function ToolHeader({
   return (
     <header className="flex flex-wrap items-end justify-between gap-4 mb-8">
       <div>
-        <div className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400/80 mb-2">
+        <div className="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-2">
           {eyebrow}
         </div>
         <h1
-          className={`text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-r ${gradient} bg-clip-text text-transparent`}
+          className={`text-3xl sm:text-4xl font-semibold tracking-tight text-white`}
         >
           {title}
         </h1>
@@ -30,9 +31,9 @@ export default function ToolHeader({
       </div>
       <Link
         href="/"
-        className="text-sm text-slate-400 hover:text-white transition-colors"
+        className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white transition-colors"
       >
-        ← Back to hub
+        <ArrowLeft className="h-4 w-4" /> Back to hub
       </Link>
     </header>
   );
