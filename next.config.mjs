@@ -34,6 +34,9 @@ const securityHeaders = [
 ];
 
 const nextConfig = {
+  images: {
+    unoptimized: true,
+  },
   experimental: {
     // Icons and motion are pulled in as deep ESM paths so no barrel file is
     // shipped to the browser bundle.
