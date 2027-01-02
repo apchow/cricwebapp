@@ -6,6 +6,7 @@ import {
   History,
   ListOrdered,
   MessageCircle,
+  Target,
   Trophy,
   Users,
   Zap,
@@ -25,6 +26,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
   history: History,
   series: ListOrdered,
   "mini-game": Zap,
+  "gully-cricket": Target,
   players: BarChart3,
   banter: MessageCircle,
 };
@@ -126,7 +128,7 @@ export default function HomePage() {
             {grid.map((tool) => (
               <Card key={tool.id} tool={tool} />
             ))}
-            <div className="md:col-span-2 lg:col-span-4">
+            <div className="lg:col-span-3">
               <Card tool={banter} />
             </div>
           </div>

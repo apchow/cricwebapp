@@ -10,6 +10,7 @@ import {
   History,
   ListOrdered,
   MessageCircle,
+  Target,
   Trophy,
   Users,
   X,
@@ -29,6 +30,7 @@ const ICONS: Record<string, LucideIcon> = {
   history: History,
   series: ListOrdered,
   "mini-game": Zap,
+  "gully-cricket": Target,
   players: Trophy,
   banter: MessageCircle,
 };
@@ -70,7 +72,7 @@ export default function SiteNav({ email }: { email: string | null }) {
                 href={tool.href}
                 aria-current={isActive(tool.href) ? "page" : undefined}
                 title={tool.navLabel}
-                className={`px-2.5 py-1.5 rounded-md text-sm font-medium transition-colors flex items-center gap-1.5 shrink-0 whitespace-nowrap ${
+                className={`px-2 py-1.5 rounded-md text-[13px] font-medium transition-colors flex items-center gap-1 shrink-0 whitespace-nowrap ${
                   isActive(tool.href)
                     ? "text-white bg-white/10"
                     : "text-slate-400 hover:text-white hover:bg-white/5"

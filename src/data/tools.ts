@@ -113,6 +113,19 @@ export const TOOLS: Tool[] = [
     glow: "bg-orange-500/20",
   },
   {
+    id: "gully-cricket",
+    href: "/gully-cricket",
+    emoji: "🏏",
+    navLabel: "Gully Cricket",
+    title: "Gully Cricket",
+    subtitle: "3D Last Over",
+    description:
+      "Six balls, one button, one window you must not break. Chase the target down a Bengaluru lane.",
+    features: ["3D street", "One-tap batting", "Win streaks"],
+    cardGradient: "from-yellow-500 to-orange-900",
+    glow: "bg-yellow-500/20",
+  },
+  {
     id: "players",
     href: "/players",
     emoji: "📈",
