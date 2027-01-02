@@ -120,7 +120,7 @@ function simulate(n,avgErr,streak=0,bias=0,rng=Math.random){
 
 const $=s=>document.querySelector(s),GRAV=9.8;
 (async()=>{
-K.start({sky:'#ffd3a0',top:'#7fa9c9',glow:'#fff0cf',glowAt:[6,5,-30],fog:[30,95],fov:50,sun:[3.5,13,12],sunColor:'#ffdfb8',sunPower:3.1,exposure:1.12,hemiSky:'#dfe6ee',hemiGround:'#b08f78',ambient:2.2,shadowSize:20});
+K.start({sky:'#ffc382',top:'#4c7db3',glow:'#fff0c4',glowAt:[6,5,-30],fog:[32,100],fov:50,sun:[4.5,11,12],sunColor:'#ffd49c',sunPower:3.3,exposure:1.12,hemiSky:'#d8e5f7',hemiGround:'#9c785c',ambient:1.95,shadowSize:22,rimColor:'#ffd288',rimPower:.28});
 K.sun.target.position.set(0,0,-9);K.sun.position.set(4.5,14,7);
 await K.load();await document.fonts?.load('800 64px "Sign"').catch(()=>{});
 const V=K.V,P=Math.PI;
@@ -177,7 +177,9 @@ left.position.copy(HOME.left);right.position.copy(HOME.right);
 // ---------- ball, its shadow spot, helper rings ----------
 const ball=K.get('tennis_ball',{scale:1.75}),soggy=new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),K.mat('#8a6f45'));K.scene.add(soggy);
 const flat=(geo,c,o)=>{const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false}));m.rotation.x=-P/2;K.scene.add(m);return m};
-const spot=flat(new THREE.CircleGeometry(.2,20),'#1a1614',.55);
+for(const p of[batter,bowler,left,right,far,aunty,dog])K.blob(.55,.32,p);
+const trail=[],trailMat=new THREE.MeshBasicMaterial({color:'#ffe46b',transparent:true,opacity:.55,depthWrite:false});const trailGeo=new THREE.SphereGeometry(.09,8,6);for(let i=0;i<10;i++){const m=new THREE.Mesh(trailGeo,trailMat.clone());m.visible=false;K.scene.add(m);trail.push(m)}
+const spot=flat(new THREE.CircleGeometry(.22,20),'#1a1614',.58);
 const warn=flat(new THREE.RingGeometry(.55,.75,28),'#ff3b36',.9);warn.position.y=.035;
 const aim=flat(new THREE.RingGeometry(.3,.35,36),'#ffffff',.9),closing=flat(new THREE.RingGeometry(.92,1,40),'#ffc21a',.95);
 for(const m of[aim,closing]){m.rotation.x=0;m.position.set(BAT.x,BAT.y,BAT.z);m.material.depthTest=false;m.renderOrder=8}
@@ -246,18 +248,18 @@ function swing(at){ // at = game clock time of the press
 }
 function launch(){
   G.launched=true;G.phase='shot';start.copy(bp);G.path=pathFor(G.result,start);G.pathT0=G.clock;
-  const p=G.result.timing==='perfect';K.beep(p?210:150,.09,0,'triangle',.22,70);K.noise(.07,.28,p?2600:1200);K.burst(bp,p?['#ffc21a','#fff']:'#fff3dc',p?16:7);if(p)K.shake(.14);
+  const p=G.result.timing==='perfect';K.beep(p?210:150,.09,0,'triangle',.22,70);K.noise(.07,.28,p?2600:1200);K.burst(bp,p?['#ffc21a','#fff']:'#fff3dc',p?20:8);if(p){K.shake(.18);K.hitstop(G.result.kind==='six'?.06:.035);if(G.result.kind==='six')K.flash('#ffd85c',.26,.28);else K.vibe(18)}
 }
 function land(){ // the ball has finished its flight: show the street rule, then score it
   const r=G.result;G.landed=true;const before=G.m.done;applyBall(G.m,r);hud();
   call.children[1].textContent=SAY[r.kind];if(r.timing==='none')say(r.out?'OUT!':'Left it',r.out?'The ball hit your crate':'Wide of the crate. No run');else call.classList.add('on');
   if(r.runs)K.pop('+'+r.runs,tmp.copy(bp).setY(Math.max(1.2,bp.y+.4)),r.runs>=4?'#ffc21a':'#fff',r.runs>=4?1.5:.9);
   switch(r.kind){
-    case'six':K.sfx.good();K.noise(.9,.07,1600);K.burst(bp,['#ffc21a','#ff7ab0','#fff'],30,{speed:5,size:.14,life:1.1});G.cheer=1;K.shake(.15);break;
+    case'six':K.sfx.six();K.noise(.9,.07,1600);K.burst(bp,['#ffc21a','#ff7ab0','#fff'],36,{speed:5.4,size:.15,life:1.2});G.cheer=1;K.shake(.2);K.flash('#ffe066',.28,.25);break;
     case'four':K.sfx.good();K.noise(.6,.05,1500);K.burst(bp,['#ffc21a','#fff'],18,{speed:4});G.cheer=1;break;
-    case'window':K.sfx.hit();for(let i=0;i<7;i++)K.beep(2200+Math.random()*1800,.12,i*.05,'triangle',.05);pane.visible=false;K.burst(win.position,['#c9f0ff','#fff','#8fd6ff'],44,{speed:5,size:.15,life:1.2});K.shake(.5);G.flee=true;break;
+    case'window':K.sfx.hit();K.hitstop(.07);K.flash('#c9f0ff',.3,.35);for(let i=0;i<7;i++)K.beep(2200+Math.random()*1800,.12,i*.05,'triangle',.05);pane.visible=false;K.burst(win.position,['#c9f0ff','#fff','#8fd6ff'],48,{speed:5.4,size:.15,life:1.25});K.shake(.55);G.flee=true;break;
     case'catch':K.sfx.bad();K.burst(bp,'#fff',8);G.cheer=-1;break;
-    case'bowled':K.sfx.hit();K.burst(crate.position,['#e8413c','#fff'],16);K.shake(.3);G.cheer=-1;break;
+    case'bowled':K.sfx.hit();K.hitstop(.06);K.flash('#ff453a',.25,.28);K.burst(crate.position,['#e8413c','#fff'],20);K.shake(.35);G.cheer=-1;break;
     case'drain':K.sfx.coin();K.noise(.25,.1,500);K.burst(tmp.set(bp.x,.2,bp.z),['#5c9bd0','#2c2b2a'],20,{speed:3.4});break;
     case'dog':K.beep(520,.07,0,'sawtooth',.05,300);K.beep(520,.08,.14,'sawtooth',.05,300);G.noDog=true;break;
     case'miss':case'skied':K.sfx.tap();break;
@@ -329,7 +331,7 @@ function act(dt,t){
   if(ph==='ready'||ph==='runup'||ph==='title'||ph==='over'){const a=bowler.parts.arm_r.rotation.x;bp.set(bowler.position.x+.33,1.33-.66*Math.cos(a),bowler.position.z-.66*Math.sin(a))}
   if(stole)bp.set(dog.position.x+Math.sign(gap||1)*.55,.5,-7);
   if(G.result?.kind==='catch'&&ph==='rest')bp.set(G.ball.close*2.65+G.ball.close*.33,1.95,-6.25);
-  const heavy=G.m.heavy&&!(ph==='rest');ball.visible=!heavy;soggy.visible=heavy;const q=heavy?soggy:ball;q.position.copy(bp);if(ph==='flight'||ph==='shot'){q.rotation.x+=dt*16;q.rotation.y+=dt*5}
+  const heavy=G.m.heavy&&!(ph==='rest');ball.visible=!heavy;soggy.visible=heavy;const q=heavy?soggy:ball;q.position.copy(bp);const activeTrail=(ph==='flight'||ph==='shot')&&!K.calm;if(activeTrail){q.rotation.x+=dt*16;q.rotation.y+=dt*5;for(let i=trail.length-1;i>0;i--){trail[i].position.copy(trail[i-1].position);trail[i].visible=trail[i-1].visible}trail[0].position.copy(bp);trail[0].visible=true;const tc=ph==='shot'?(G.result?.kind==='six'?'#ffcf33':'#fff5c0'):(G.ball?.pace>1.05?'#ff8052':G.ball?.pace<.95?'#72d6ff':'#d8f566');trail.forEach((m,i)=>{if(m.visible){m.material.color.set(tc);const k=1-i/trail.length;m.scale.setScalar(.3+k*.85);m.material.opacity=k*.55}})}else{trail.forEach(m=>m.visible=false)}
   spot.visible=bp.y>-.05&&(ph==='flight'||ph==='shot'||ph==='rest')&&bp.z>-22.5;spot.position.set(bp.x,.04,bp.z);spot.scale.setScalar(1+bp.y*.16);spot.material.opacity=Math.max(.2,.6-bp.y*.07);
   // timing helper: the gold ring closes on the white ring at the perfect moment
   const help=ph==='flight'&&G.swungAt===null&&G.m.streak<CFG.ringHelpUntil&&c<G.hitT+.05;aim.visible=closing.visible=help;if(help)closing.scale.setScalar(.34+Math.max(0,(G.hitT-c)/G.ball.travel)*1.25);
